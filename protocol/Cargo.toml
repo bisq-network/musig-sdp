@@ -1,0 +1,34 @@
+[package]
+name = "protocol"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bdk_wallet = { workspace = true }
+musig2 = { workspace = true }
+paste = "1.0.15"
+rand = { workspace = true }
+rand_chacha = { workspace = true }
+serde = { version = "1.0.229", features = ["derive"] }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+wallet = { workspace = true }
+zeroize = { workspace = true }
+
+[features]
+# Mock wallets with fixed keys and signatures, for the tests of this crate and of other crates.
+test-utils = []
+
+[dev-dependencies]
+bdk_wallet = { workspace = true, features = ["test-utils"] }
+wallet = { workspace = true, features = ["test-utils"] }
+anyhow = { workspace = true }
+bdk_bitcoind_rpc = { workspace = true }
+bmp_tracing = { workspace = true }
+chain = { workspace = true }
+const_format = { workspace = true }
+testenv = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true
