@@ -1,0 +1,20 @@
+[package]
+name = "chain"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bdk_kyoto = { workspace = true }
+bdk_wallet = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+anyhow = { workspace = true }
+bdk_bitcoind_rpc = { workspace = true }
+testenv = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }
+
+[lints]
+workspace = true
